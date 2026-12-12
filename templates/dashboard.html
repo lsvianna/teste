@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard – FinApp</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <span class="logo">💰 FinApp</span>
+      <a href="{{ url_for('dashboard') }}" class="active">📊 Visão geral</a>
+      <a href="#">🧾 Transações</a>
+      <a href="#">💳 Cartões</a>
+      <a href="#">🎯 Metas</a>
+      <a href="#">📈 Investimentos</a>
+      <span class="spacer"></span>
+      <a href="{{ url_for('logout') }}">🚪 Sair</a>
+    </aside>
+    <main class="content">
+      <h1>Olá, {{ user }}!</h1>
+      <div class="stats">
+        <div class="card stat"><small>Saldo total</small><strong>R$ {{ '{:,.2f}'.format(balance) }}</strong></div>
+        <div class="card stat"><small>Receitas</small><strong class="pos">R$ {{ '{:,.2f}'.format(income) }}</strong></div>
+        <div class="card stat"><small>Despesas</small><strong class="neg">R$ {{ '{:,.2f}'.format(expenses) }}</strong></div>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:1rem">Últimas transações</h3>
+        <table>
+          <tr><th>Data</th><th>Descrição</th><th>Categoria</th><th>Valor</th></tr>
+          {% for t in transactions %}
+          <tr>
+            <td>{{ t.date }}</td><td>{{ t.desc }}</td><td>{{ t.category }}</td>
+            <td class="{{ 'pos' if t.value > 0 else 'neg' }}">R$ {{ '{:,.2f}'.format(t.value) }}</td>
+          </tr>
+          {% endfor %}
+        </table>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

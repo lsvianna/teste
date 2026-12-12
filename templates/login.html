@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrar – FinApp</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="center">
+    <form method="post" class="card login-box">
+      <h2>Entrar no FinApp</h2>
+      {% for m in get_flashed_messages() %}<p class="error">{{ m }}</p>{% endfor %}
+      <label>E-mail <input type="email" name="email" required autofocus></label>
+      <label>Senha <input type="password" name="password" required></label>
+      <button class="btn">Entrar</button>
+      <p class="hint">Demo: demo@finapp.com / demo123</p>
+      <p class="hint"><a href="{{ url_for('landing') }}">← Voltar</a></p>
+    </form>
+  </main>
+</body>
+</html>

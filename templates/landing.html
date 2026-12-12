@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FinApp – Controle suas finanças</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="nav">
+    <span class="logo">💰 FinApp</span>
+    <a href="{{ url_for('login') }}" class="btn">Entrar</a>
+  </header>
+  <section class="hero">
+    <h1>Suas finanças, simples e sob controle</h1>
+    <p>Acompanhe saldo, receitas e despesas em um só lugar.</p>
+    <a href="{{ url_for('login') }}" class="btn">Acessar minha conta</a>
+  </section>
+  <section class="features">
+    <div class="card"><h3>📊 Visão geral</h3><p>Saldo e fluxo de caixa num painel claro.</p></div>
+    <div class="card"><h3>🧾 Transações</h3><p>Registre e categorize cada movimentação.</p></div>
+    <div class="card"><h3>🎯 Metas</h3><p>Planeje e alcance seus objetivos.</p></div>
+  </section>
+  <footer>© FinApp</footer>
+</body>
+</html>
