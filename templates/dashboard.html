@@ -7,6 +7,12 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
+  <input type="checkbox" id="menu-toggle" class="menu-toggle" hidden>
+  <header class="topbar">
+    <label for="menu-toggle" class="burger" aria-label="Abrir menu">☰</label>
+    <span class="logo">💰 FinApp</span>
+  </header>
+  <label for="menu-toggle" class="backdrop"></label>
   <div class="layout">
     <aside class="sidebar">
       <span class="logo">💰 FinApp</span>
@@ -27,6 +33,7 @@
       </div>
       <div class="card">
         <h3 style="margin-bottom:1rem">Últimas transações</h3>
+        <div class="table-wrap">
         <table>
           <tr><th>Data</th><th>Descrição</th><th>Categoria</th><th>Valor</th></tr>
           {% for t in transactions %}
@@ -36,6 +43,7 @@
           </tr>
           {% endfor %}
         </table>
+        </div>
       </div>
     </main>
   </div>

@@ -48,4 +48,5 @@ Abra http://localhost:3000.
 ## Observações
 
 - Sem `SECRET_KEY` o app usa um valor de desenvolvimento. Sempre defina a variável em produção.
+- Interface responsiva: no celular a barra lateral vira um menu ☰.
 - Login e dados são fictícios; não há banco de dados.
